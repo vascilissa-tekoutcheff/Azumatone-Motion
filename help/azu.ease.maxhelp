@@ -9,6 +9,7 @@
 			"modernui": 1
 		},
 		"classnamespace": "box",
+		"helpsidebarclosed": 1,
 		"openrect": [
 			100.0,
 			100.0,
@@ -22,6 +23,53 @@
 			15.0
 		],
 		"boxes": [
+			{
+				"box": {
+					"id": "single-button",
+					"maxclass": "textbutton",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						"int"
+					],
+					"parameter_enable": 0,
+					"patching_rect": [
+						250.0,
+						430.0,
+						100.0,
+						24.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						431.0,
+						182.0,
+						100.0,
+						24.0
+					],
+					"text": "Single value"
+				}
+			},
+			{
+				"box": {
+					"hidden": 1,
+					"id": "single-size",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						250.0,
+						458.0,
+						48.0,
+						24.0
+					],
+					"text": "size 1"
+				}
+			},
 			{
 				"box": {
 					"id": "obj-14",
@@ -56,67 +104,6 @@
 						24.0
 					],
 					"text": "loadmess"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-9",
-					"maxclass": "message",
-					"numinlets": 2,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						1199.0,
-						478.0,
-						201.0,
-						24.0
-					],
-					"text": "window size 100 100 1000 800"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-1",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"",
-						""
-					],
-					"patching_rect": [
-						1199.0,
-						525.0,
-						77.0,
-						24.0
-					],
-					"save": [
-						"#N",
-						"thispatcher",
-						";",
-						"#Q",
-						"end",
-						";"
-					],
-					"text": "thispatcher"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-10",
-					"linecount": 21,
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						773.0,
-						192.0,
-						134.0,
-						335.0
-					],
-					"text": "Available functions:\n\nsmoothstep\ngompertz\nviscous\nink_diffusion\nphi_spiral\nmagnetic_snap\nhesitate\nrecoil\nspring_soft\nspring_tight\nbounce_gravity\nbounce_viscoelastic\nricochet\nbow_change\nspiccato\nstutter\nratchet\nfracture\ncollapse"
 				}
 			},
 			{
@@ -305,7 +292,7 @@
 						396.0,
 						22.0
 					],
-					"text": "Shape numbers or lists with an easing curve."
+					"text": "Map numbers or lists through one of 19 Ease functions."
 				}
 			},
 			{
@@ -317,14 +304,14 @@
 					"patching_rect": [
 						24.0,
 						130.0,
-						255.0,
+						267.0,
 						22.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
 						11.0,
 						104.0,
-						255.0,
+						267.0,
 						22.0
 					],
 					"text": "Progress 0..1, or a list of progress values."
@@ -452,7 +439,7 @@
 						250.0,
 						24.0
 					],
-					"text": "0.611368"
+					"text": "0.951043"
 				}
 			},
 			{
@@ -489,7 +476,7 @@
 						310.0,
 						22.0
 					],
-					"text": "Choose a curve, then send input or bang."
+					"text": "Choose a function, then send input or bang."
 				}
 			},
 			{
@@ -502,16 +489,6 @@
 						",",
 						"viscous",
 						",",
-						"ink_diffusion",
-						",",
-						"phi_spiral",
-						",",
-						"magnetic_snap",
-						",",
-						"hesitate",
-						",",
-						"recoil",
-						",",
 						"spring_soft",
 						",",
 						"spring_tight",
@@ -520,19 +497,29 @@
 						",",
 						"bounce_viscoelastic",
 						",",
-						"ricochet",
+						"recoil",
 						",",
-						"bow_change",
-						",",
-						"spiccato",
+						"magnetic_snap",
 						",",
 						"stutter",
 						",",
 						"ratchet",
 						",",
+						"collapse",
+						",",
+						"phi_spiral",
+						",",
+						"ink_diffusion",
+						",",
+						"hesitate",
+						",",
 						"fracture",
 						",",
-						"collapse"
+						"bow_change",
+						",",
+						"ricochet",
+						",",
+						"spiccato"
 					],
 					"maxclass": "umenu",
 					"numinlets": 1,
@@ -665,23 +652,25 @@
 			{
 				"box": {
 					"id": "drift-note",
+					"linecount": 3,
 					"maxclass": "comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						211.0,
-						856.0,
-						366.0,
-						22.0
+						848.0,
+						445.0,
+						53.0
 					],
 					"presentation": 1,
+					"presentation_linecount": 3,
 					"presentation_rect": [
 						9.0,
-						565.0,
-						366.0,
-						22.0
+						564.0,
+						445.0,
+						53.0
 					],
-					"text": "With drift above 0, use nextdrift before recalculating."
+					"text": "Drift: depth of a reproducible variation of timing and shape.\nnextdrift selects the next variation, resetdrift the first one;\nneither produces output."
 				}
 			},
 			{
@@ -712,25 +701,23 @@
 			{
 				"box": {
 					"id": "notes",
-					"linecount": 3,
 					"maxclass": "comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						211.0,
-						891.0,
-						678.0,
-						53.0
+						910.0,
+						445.0,
+						22.0
 					],
 					"presentation": 1,
-					"presentation_linecount": 3,
 					"presentation_rect": [
 						9.0,
-						602.0,
-						678.0,
-						53.0
+						448.0,
+						445.0,
+						22.0
 					],
-					"text": "Settings apply to the next input or bang.\nnextdrift selects another deterministic variation; resetdrift restores generation zero. Neither produces output.\nMode: in / out / inout."
+					"text": "Settings apply to the next input or bang."
 				}
 			},
 			{
@@ -848,39 +835,17 @@
 					"patching_rect": [
 						530.0,
 						166.0,
-						106.0,
+						108.0,
 						22.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
 						517.0,
 						140.0,
-						106.0,
+						108.0,
 						22.0
 					],
 					"text": "Progress: 0 -> 1"
-				}
-			},
-			{
-				"box": {
-					"id": "auto-note",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						424.0,
-						80.0,
-						350.0,
-						22.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						411.0,
-						54.0,
-						350.0,
-						22.0
-					],
-					"text": ""
 				}
 			},
 			{
@@ -930,47 +895,49 @@
 			{
 				"box": {
 					"id": "character-note",
+					"linecount": 2,
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						211.0,
+						764.0,
+						445.0,
+						38.0
+					],
+					"presentation": 1,
+					"presentation_linecount": 2,
+					"presentation_rect": [
+						9.0,
+						476.0,
+						445.0,
+						38.0
+					],
+					"text": "Character (@overshoot): 1 is the native gesture; lower values\nreduce it, higher values exaggerate it."
+				}
+			},
+			{
+				"box": {
+					"id": "headroom-note",
+					"linecount": 2,
 					"maxclass": "comment",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
 						211.0,
 						806.0,
-						859.0,
-						22.0
+						445.0,
+						38.0
 					],
 					"presentation": 1,
 					"presentation_linecount": 2,
 					"presentation_rect": [
 						9.0,
-						510.0,
-						556.0,
+						520.0,
+						445.0,
 						38.0
 					],
-					"text": "Overshoot / Character: 0 removes the character contribution; 1 gives the native gesture. The remaining baseline depends on the function."
-				}
-			},
-			{
-				"box": {
-					"id": "headroom-note",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						211.0,
-						772.0,
-						1003.0,
-						22.0
-					],
-					"presentation": 1,
-					"presentation_linecount": 3,
-					"presentation_rect": [
-						9.0,
-						441.0,
-						456.0,
-						53.0
-					],
-					"text": "Headroom: 0 clamps to 0..1; positive values allow bounded excursions. The output display covers the default headroom 0.5; larger margins can exceed its scale."
+					"text": "Headroom: soft margin for excursions beyond 0..1;\n0 clamps the output to 0..1."
 				}
 			},
 			{
@@ -993,6 +960,142 @@
 						22.0
 					],
 					"text": "Output:"
+				}
+			},
+			{
+				"box": {
+					"id": "families",
+					"linecount": 7,
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						520.0,
+						330.0,
+						400.0,
+						116.0
+					],
+					"presentation": 1,
+					"presentation_linecount": 7,
+					"presentation_rect": [
+						475.0,
+						448.0,
+						400.0,
+						116.0
+					],
+					"text": "19 Ease functions in four families:\nCurves: smoothstep, gompertz, viscous\nDynamics: spring_soft, spring_tight, bounce_gravity,\n   bounce_viscoelastic, recoil, magnetic_snap\nGestural behaviors: stutter, ratchet, collapse,\n   phi_spiral, ink_diffusion, hesitate, fracture\nArticulations: bow_change, ricochet, spiccato"
+				}
+			},
+			{
+				"box": {
+					"id": "viewer-button",
+					"maxclass": "textbutton",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						"int"
+					],
+					"parameter_enable": 0,
+					"patching_rect": [
+						374.0,
+						696.0,
+						166.0,
+						24.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						711.0,
+						396.0,
+						166.0,
+						24.0
+					],
+					"text": "Ease functions viewer"
+				}
+			},
+			{
+				"box": {
+					"hidden": 1,
+					"id": "viewer-open",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						600.0,
+						700.0,
+						200.0,
+						24.0
+					],
+					"text": "load \"functions viewer.maxpat\""
+				}
+			},
+			{
+				"box": {
+					"hidden": 1,
+					"id": "viewer-control",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						810.0,
+						700.0,
+						67.0,
+						24.0
+					],
+					"text": "pcontrol"
+				}
+			},
+			{
+				"box": {
+					"id": "input-heading",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						700.0,
+						950.0,
+						150.0,
+						22.0
+					],
+					"text": "Input",
+					"fontface": 1,
+					"presentation": 1,
+					"presentation_rect": [
+						11.0,
+						80.0,
+						150.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "parameters-heading",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						860.0,
+						950.0,
+						150.0,
+						22.0
+					],
+					"text": "Parameters",
+					"fontface": 1,
+					"presentation": 1,
+					"presentation_rect": [
+						711.0,
+						157.0,
+						150.0,
+						22.0
+					]
 				}
 			}
 		],
@@ -1115,6 +1218,18 @@
 			{
 				"patchline": {
 					"destination": [
+						"ease",
+						0
+					],
+					"source": [
+						"nextdrift",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
 						"obj-5",
 						0
 					],
@@ -1209,18 +1324,6 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-1",
-						0
-					],
-					"source": [
-						"obj-9",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
 						"ease",
 						0
 					],
@@ -1247,7 +1350,7 @@
 						33.5,
 						300.0
 					],
-					"order": 0,
+					"order": 1,
 					"source": [
 						"progress",
 						0
@@ -1260,7 +1363,7 @@
 						"obj-2",
 						0
 					],
-					"order": 1,
+					"order": 0,
 					"source": [
 						"progress",
 						0
@@ -1282,11 +1385,25 @@
 			{
 				"patchline": {
 					"destination": [
-						"ease",
+						"single-size",
 						0
 					],
+					"hidden": 1,
 					"source": [
-						"nextdrift",
+						"single-button",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-8",
+						0
+					],
+					"hidden": 1,
+					"source": [
+						"single-size",
 						0
 					]
 				}
@@ -1301,6 +1418,32 @@
 						"slider",
 						0
 					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"viewer-open",
+						0
+					],
+					"source": [
+						"viewer-button",
+						0
+					],
+					"hidden": 1
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"viewer-control",
+						0
+					],
+					"source": [
+						"viewer-open",
+						0
+					],
+					"hidden": 1
 				}
 			}
 		],

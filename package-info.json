@@ -24,11 +24,4 @@
 		"reverse_domain" : "com.azumatone.motion",
 		"copyright" : "Copyright (c) 2026 Timothée Rémi-Tekoutcheff"
 	}
-,
-	"filelist" : 	{
-		"externals" : [ "azu.ease.mxo", "azu.ease~.mxo", "azu.fluence~.mxo", "azu.morph.mxo", "mc.azu.ease~.mxo", "mc.azu.fluence~.mxo" ],
-		"patchers" : [ "AzumatoneEaseFunctions.genexpr", "azu.ease.gendsp", "functions viewer.maxpat", "package presentation.maxpat" ],
-		"help" : [ "azu.ease.maxhelp", "azu.ease~.maxhelp", "azu.fluence~.maxhelp", "azu.morph-timed.maxpat", "azu.morph.maxhelp", "mc.azu.ease~.maxhelp", "mc.azu.fluence~.maxhelp" ],
-		"docs" : [ "message-objects.md" ]
-	}
 }

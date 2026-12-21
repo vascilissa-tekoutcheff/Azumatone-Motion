@@ -3,11 +3,28 @@
 Azumatone Motion is a collection of Max objects for shaping motion and
 expressive transitions.
 
+The Package Manager icon uses the Compression ink signature on a light background.
+
 ## Installation and compatibility
 
 Place the `Azumatone Motion` folder in your Max Packages folder, then restart
 Max. On macOS with Max 9, the folder is normally
 `~/Documents/Max 9/Packages/`.
+
+The externals are ad-hoc signed, not notarized. macOS quarantines a copy
+downloaded as an archive, and Max then refuses to load them. Either clone the
+repository, which is not quarantined:
+
+```sh
+cd ~/Documents/Max\ 9/Packages
+git clone https://github.com/vascilissa-tekoutcheff/Azumatone-Motion.git "Azumatone Motion"
+```
+
+or clear the quarantine attribute after copying the folder:
+
+```sh
+xattr -dr com.apple.quarantine ~/Documents/Max\ 9/Packages/Azumatone\ Motion
+```
 
 Azumatone Motion requires Max 9 or later on macOS. The included `.mxo`
 externals are universal builds for Intel and Apple Silicon; the Intel half has
@@ -26,9 +43,10 @@ not been tested natively. No Windows build is provided.
 
 For message objects, the 19 Ease functions and Gen~ usage, see
 [message-objects.md](docs/message-objects.md). The package also includes the
-`azu.ease.gendsp` Gen~ patch with its supporting `AzumatoneEaseFunctions.genexpr`,
-and `functions viewer.maxpat` (in `patchers/`), a plot of every Ease function
-with live settings.
+`azu.ease.gendsp` Gen~ patch with its supporting `AzumatoneEaseFunctions.genexpr`.
+Open [functions viewer.maxpat](patchers/functions%20viewer.maxpat) to explore curves
+with live settings, or [azu.ease-overview.maxpat](patchers/azu.ease-overview.maxpat)
+for an overview of all 19 functions.
 
 ## License
 
