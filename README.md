@@ -1,9 +1,7 @@
 # Azumatone Motion
 
-Azumatone Motion is a collection of Max objects for shaping motion and
-expressive transitions.
-
-The Package Manager icon uses the Compression ink signature on a light background.
+Azumatone Motion provides Max objects for expressive easing, state
+interpolation, and coupled trajectories.
 
 ## Installation and compatibility
 
@@ -11,16 +9,16 @@ Place the `Azumatone Motion` folder in your Max Packages folder, then restart
 Max. On macOS with Max 9, the folder is normally
 `~/Documents/Max 9/Packages/`.
 
-The externals are ad-hoc signed, not notarized. macOS quarantines a copy
-downloaded as an archive, and Max then refuses to load them. Either clone the
-repository, which is not quarantined:
+The externals are ad-hoc signed and not notarized. macOS may quarantine copies
+downloaded as archives, which can prevent Max from loading them. To avoid
+archive quarantine, clone the repository:
 
 ```sh
 cd ~/Documents/Max\ 9/Packages
 git clone https://github.com/vascilissa-tekoutcheff/Azumatone-Motion.git "Azumatone Motion"
 ```
 
-or clear the quarantine attribute after copying the folder:
+If you already copied an archive, remove its quarantine attribute:
 
 ```sh
 xattr -dr com.apple.quarantine ~/Documents/Max\ 9/Packages/Azumatone\ Motion
